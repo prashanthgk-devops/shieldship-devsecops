@@ -1,0 +1,26 @@
+name: ShieldShip CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t shieldship-app:ci .
+
+      - name: Run container and test health endpoint
+        run: |
+          docker run -d --name shieldship-test -p 5000:5000 shieldship-app:ci
+          sleep 3
+          curl -f http://localhost:5000/health
+          docker stop shieldship-test
+          docker rm shieldship-test
