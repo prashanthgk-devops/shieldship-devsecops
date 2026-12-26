@@ -19,8 +19,8 @@ jobs:
 
       - name: Run container and test health endpoint
         run: |
-          docker run -d --name shieldship-test -p 8000:8000 shieldship-app:ci
+          docker run -d --name shieldship-test -p 5000:5000 shieldship-app:ci
           sleep 3
-          curl -f http://localhost:8000/health
+          curl -f http://localhost:5000/health
           docker stop shieldship-test
           docker rm shieldship-test
