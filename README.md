@@ -12,6 +12,11 @@
 
 - `.github/workflows/ci.yml` - GitHub Actions CI pipeline that builds the Docker image, scans for `HIGH`/`CRITICAL` CVEs with Trivy, and verifies the `/health` endpoint on port `5000`.
 
+- docs/docker-cheatsheet.md — quick Docker CLI command reference.
+
+- practice/docker-container-lab/ — Dockerfile, .dockerignore, and lab notes for containerizing an external Node.js sample app (without copying its source code).
+
+
 
 ## How to Run:
 
@@ -34,3 +39,5 @@
 - GitHub Actions health check initially pointed to port `8000` while Flask/Gunicorn listens on `5000` -> checked `Dockerfile` and `app/main.py` with `grep`, updated `ci.yml` to port `5000`, and pushed a `fix(ci)` commit.
 
 - Got `bash: .github/workflows/ci.yml: No such file or directory` when creating `feat/trivy-ci-scan` before merging PR #3 into `main` -> merged PR #3 first, pulled latest `main`, and synced the new branch.
+
+- cp: cannot stat '.../Dockerfile': No such file or directory — Linux is case-sensitive and the file was saved as lowercase dockerfile; renamed it to standard Dockerfile when committing.
