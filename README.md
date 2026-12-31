@@ -16,6 +16,8 @@
 
 - practice/docker-container-lab/ — Dockerfile, .dockerignore, and lab notes for containerizing an external Node.js sample app (without copying its source code).
 
+- .github/workflows/ci.yml — Builds the Docker image, scans it with Trivy for CRITICAL and HIGH CVEs, and tests the /health endpoint.
+
 
 
 ## How to Run:
