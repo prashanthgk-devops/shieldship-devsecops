@@ -16,6 +16,15 @@
 
 - practice/docker-container-lab/ — Dockerfile, .dockerignore, and lab notes for containerizing an external Node.js sample app (without copying its source code).
 
+## Project Structure
+
+- Dockerfile and docker-compose.yml — Multi-stage non-root container build and local run setup.
+
+- .github/workflows/ci.yml — GitHub Actions CI pipeline with Docker build, Trivy scan, and /health check.
+
+- docs/ — Docker cheatsheet reference.
+
+- practice/ — Hands-on container practice labs.
 
 
 ## How to Run:
